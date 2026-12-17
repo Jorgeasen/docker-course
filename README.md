@@ -4,6 +4,8 @@ Curso de Docker en español en una sola página web, de cero a experto. Explica 
 
 **Verlo:** https://jorgeasen.github.io/docker-course/
 
+**Curso relacionado:** [Dominar CI/CD](https://jorgeasen.github.io/cicd-course/)
+
 ## Contenido
 
 | Bloque | Qué cubre |
