@@ -157,6 +157,9 @@
   :focus-visible{outline:3px solid #e0a020;outline-offset:2px}
   @media (max-width:600px){.lay{grid-template-columns:1fr}}
   #llave input{font:16px var(--m);min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);width:min(100%,300px)}
+  h3:has(.sig),h4:has(.sig){flex-wrap:wrap}
+  .sig{display:block;flex-basis:100%;width:100%;margin-top:3px;font:500 .74rem/1.35 var(--b);color:var(--muted)}
+  .sig-in{font-weight:400}
 </style></head><body>
 <div class="topbar">
   <button class="hamb" id="hamb" aria-label="Menú">☰ Índice</button>
@@ -197,7 +200,7 @@
       <h2><span class="num">01</span>Qué es Docker</h2>
       <p>Sin Docker, instalar una aplicación en otro ordenador exige la misma versión de Python, de Node y de cada librería. Con Docker lo describes una vez en un archivo, y arranca igual en tu portátil y en un servidor.</p>
       <p>Un contenedor <b>no es una máquina virtual</b>. La máquina virtual trae su propio sistema operativo completo; el contenedor es un proceso aislado que comparte el núcleo Linux del equipo. Por eso arranca en segundos y ocupa menos.</p>
-      <p>En Windows, Docker Desktop mantiene una pequeña máquina Linux (WSL 2) y dentro de ella corren todos los contenedores.</p>
+      <p>En Windows, Docker Desktop mantiene una pequeña máquina Linux (WSL 2, Windows Subsystem for Linux) y dentro de ella corren todos los contenedores.</p>
       <div class="note real"><b>La regla de todo el curso:</b> lo que quieras conservar va a la nevera, nunca al plato. Si un plato se estropea, lo tiras y sirves otro igual.</div>
     </section>
 
@@ -293,7 +296,7 @@ docker compose cp db:/tmp/copia.sql .</code></pre>
         <tr><td>Sin <code>ports</code></td><td>Solo los contenedores del mismo proyecto. Lo correcto para una base de datos</td></tr>
       </table></div>
       <p>El orden es <b>puerto de tu equipo : puerto del contenedor</b>.</p>
-      <div class="note"><b>En un servidor Linux, Docker se salta el firewall ufw</b> al publicar puertos. Lo que protege es atar el puerto a una IP concreta o no publicarlo.</div>
+      <div class="note"><b>En un servidor Linux, Docker se salta el firewall ufw</b> al publicar puertos. Lo que protege es atar el puerto a una IP <span class="sig-in">(la dirección de un equipo en la red)</span> concreta o no publicarlo.</div>
     </section>
 
     <section id="compose">
@@ -420,31 +423,31 @@ docker compose start</code></pre></li>
         <tr><td>«connection refused» a la base de datos</td><td>Usa <code>localhost</code>, o aún no está lista</td><td>Usa el nombre del servicio y un healthcheck</td></tr>
         <tr><td>Cambié el código y no se nota</td><td>La imagen es la antigua</td><td><code>up -d --build</code></td></tr>
         <tr><td>Cambié el <code>.env</code> y no se nota</td><td><code>restart</code> no lo aplica</td><td><code>up -d</code></td></tr>
-        <tr><td>«exec format error»</td><td>Imagen de otro procesador (amd64 o ARM)</td><td>Constrúyela para el correcto</td></tr>
+        <tr><td>«exec format error»</td><td>Imagen de otro procesador (amd64 o ARM, los dos tipos de procesador más comunes)</td><td>Constrúyela para el correcto</td></tr>
         <tr><td>Disco lleno</td><td>Caché de compilación</td><td><code>docker system df</code> y <code>docker builder prune</code></td></tr>
       </table></div>
     </section>
 
     <section id="nube">
       <h2><span class="num">11</span>Llevarlo a la nube</h2>
-      <div class="note real"><b>Mi recomendación para una aplicación siempre encendida y con datos:</b> un VPS pequeño. El VPS-1 de OVHcloud sale <b>desde 4,61 € al mes con IVA</b>; confirma antes de pagar si ese precio exige permanencia.</div>
+      <div class="note real"><b>Mi recomendación para una aplicación siempre encendida y con datos:</b> un VPS <span class="sig-in">(Virtual Private Server: servidor virtual privado)</span> pequeño. El VPS-1 de OVHcloud sale <b>desde 4,61 € al mes con IVA</b>; confirma antes de pagar si ese precio exige permanencia.</div>
       <p>Precios y límites leídos en las páginas oficiales el 17 de diciembre de 2026:</p>
       <div class="tblwrap"><table>
         <tr><th>Opción</th><th>Precio</th><th>Qué da</th><th>Pega</th><th>¿Siempre encendida y con datos?</th></tr>
         <tr><td><b><a href="https://www.ovhcloud.com/es-es/vps/">OVHcloud VPS-1</a></b></td><td>Desde 4,61 € al mes con IVA</td><td>2 núcleos, 4 GB, 40 GB</td><td>Confirma la permanencia</td><td><b>Sí, mi elección</b></td></tr>
         <tr><td><b><a href="https://www.hetzner.com/cloud/cost-optimized">Hetzner CX23</a></b></td><td>5,99 € al mes sin IVA</td><td>2 núcleos, 4 GB, 40 GB</td><td>Sin disponibilidad al consultarlo</td><td>Sí, si vuelve a haber</td></tr>
-        <tr><td><b><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">Oracle Always Free</a></b></td><td>0 €</td><td>ARM: 2 núcleos, 12 GB</td><td>Puede retirar la máquina si CPU, red y memoria no llegan al 20 % en 7 días</td><td>Para aprender</td></tr>
+        <tr><td><b><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">Oracle Always Free</a></b></td><td>0 €</td><td>ARM: 2 núcleos, 12 GB</td><td>Puede retirar la máquina si CPU <span class="sig-in">(el procesador)</span>, red y memoria no llegan al 20 % en 7 días</td><td>Para aprender</td></tr>
         <tr><td><b><a href="https://docs.cloud.google.com/free/docs/free-cloud-features">Google e2-micro</a></b></td><td>0 €</td><td>Una máquina muy pequeña, 30 GB</td><td>Solo en EE. UU.; pide cuenta de facturación</td><td>Solo algo muy ligero</td></tr>
-        <tr><td><b><a href="https://docs.cloud.google.com/free/docs/free-cloud-features">Google Cloud Run</a></b></td><td>0 € hasta 2 millones de peticiones al mes</td><td>Contenedores bajo demanda</td><td>Pensado para apagarse sin peticiones</td><td>No; ideal para una API con poco uso</td></tr>
+        <tr><td><b><a href="https://docs.cloud.google.com/free/docs/free-cloud-features">Google Cloud Run</a></b></td><td>0 € hasta 2 millones de peticiones al mes</td><td>Contenedores bajo demanda</td><td>Pensado para apagarse sin peticiones</td><td>No; ideal para una API <span class="sig-in">(Application Programming Interface: puerta para que un programa hable con otro)</span> con poco uso</td></tr>
         <tr><td><b><a href="https://render.com/docs/free">Render gratis</a></b></td><td>0 €</td><td>0,1 CPU, 512 MB</td><td>Se duerme a los 15 minutos y pierde los archivos</td><td>No; sirve para una demo</td></tr>
         <tr><td><b>Tu propio equipo con Tailscale</b></td><td>0 €</td><td>Lo que ya tienes</td><td>Debe estar encendido</td><td>Sí, mientras decides</td></tr>
       </table></div>
       <h3>El camino a un VPS</h3>
       <svg viewBox="0 0 900 190" role="img" aria-label="El código va del portátil a GitHub y de allí al VPS; los datos van del portátil al VPS en una copia aparte" style="margin:10px 0 20px"><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0l10 5-10 5z" fill="currentColor"/></marker></defs><g fill="none" stroke="currentColor" stroke-width="2"><path d="M190 60h148" marker-end="url(#f)"/><path d="M520 60h148" marker-end="url(#f)"/><path d="M105 96v60h655V98" marker-end="url(#f)" stroke-dasharray="7 5"/></g><g fill="var(--panel)" stroke="currentColor" stroke-width="2"><path d="M20 24h170v72H20zM340 24h180v72H340z"/></g><path fill="#0b5563" d="M670 24h210v72H670z"/><g font-family="Inter,sans-serif" font-size="18" fill="currentColor" text-anchor="middle"><g font-weight="600"><text x="105" y="66">Tu portátil</text><text x="430" y="66">GitHub privado</text><text x="775" y="66" fill="#fff">VPS con Docker</text></g><text x="264" y="48">git push</text><text x="594" y="48">git pull</text><text x="430" y="182">copia de la base de datos (scp)</text></g></svg>
       <ol class="st">
-        <li><b>Contrata</b> el VPS con Ubuntu LTS y tu clave SSH.</li>
+        <li><b>Contrata</b> el VPS con Ubuntu LTS <span class="sig-in">(Long Term Support: versión con años de actualizaciones)</span> y tu clave SSH <span class="sig-in">(Secure Shell: acceso remoto cifrado a un servidor)</span>.</li>
         <li><b>Asegúralo:</b> actualizaciones automáticas, un usuario sin privilegios y SSH solo con clave.</li>
-        <li><b>Instala Docker Engine y Tailscale.</b> Tailscale crea una red privada entre tus dispositivos y no abres la aplicación a internet. Si debe ser pública, pon delante un proxy con HTTPS, como Caddy.</li>
+        <li><b>Instala Docker Engine y Tailscale.</b> Tailscale crea una red privada entre tus dispositivos y no abres la aplicación a internet. Si debe ser pública, pon delante un proxy con HTTPS <span class="sig-in">(conexión web cifrada)</span>, como Caddy.</li>
         <li><b>Descarga el código</b> y crea los <code>.env</code> a mano en el servidor.</li>
         <li><b>Arranca con el Compose de producción:</b> sin carpetas de Windows, con volúmenes y <code>restart: unless-stopped</code>.<pre class="cmd"><code>docker compose -f docker-compose.prod.yml up --build -d</code></pre></li>
         <li><b>Pasa los datos</b> con una copia y comprueba que están.</li>
@@ -471,8 +474,8 @@ docker compose start</code></pre></li>
 
     <section id="ejercicios">
       <h2><span class="num">13</span>Ejercicios prácticos</h2>
-      <p>Marca cada uno al terminarlo; el progreso se guarda en este navegador. A dos por semana, son cinco semanas. Para el 9 te ayudará el <a href="https://jorgeasen.github.io/cicd-course/">curso de CI/CD</a>.</p>
-      <ul class="ex" id="exlist"><li data-id="d1"><label><input type="checkbox" id="ex-d1"><span class="x"><b>1. Tu primera app <span class="lvl b">básico</span></b><span>Haz la práctica guiada entera y repítela al día siguiente sin mirar.</span></span></label></li><li data-id="d2"><label><input type="checkbox" id="ex-d2"><span class="x"><b>2. Rómpelo sin volumen <span class="lvl b">básico</span></b><span>Quita el volumen de la práctica, recrea el contenedor y explica por qué el contador vuelve a 1.</span></span></label></li><li data-id="d3"><label><input type="checkbox" id="ex-d3"><span class="x"><b>3. Web y base de datos <span class="lvl b">básico</span></b><span>Levanta el ejemplo de Compose, entra en el panel con servidor <code>db</code> y crea una tabla.</span></span></label></li><li data-id="d4"><label><input type="checkbox" id="ex-d4"><span class="x"><b>4. Lee los logs de un fallo <span class="lvl i">intermedio</span></b><span>Escribe mal la imagen, el puerto y el comando, uno cada vez. Anota qué mensaje da cada error.</span></span></label></li><li data-id="d5"><label><input type="checkbox" id="ex-d5"><span class="x"><b>5. Copia y restaura Postgres <span class="lvl i">intermedio</span></b><span>Haz <code>pg_dump</code>, borra el volumen con <code>down -v</code> y recupera la tabla.</span></span></label></li><li data-id="d6"><label><input type="checkbox" id="ex-d6"><span class="x"><b>6. Adelgaza una imagen <span class="lvl i">intermedio</span></b><span>Pasa un proyecto tuyo a varias etapas y compara el tamaño antes y después.</span></span></label></li><li data-id="d7"><label><input type="checkbox" id="ex-d7"><span class="x"><b>7. Endurece un contenedor <span class="lvl i">intermedio</span></b><span>Añade usuario sin root, healthcheck, límite de memoria y puerto en <code>127.0.0.1</code>.</span></span></label></li><li data-id="d8"><label><input type="checkbox" id="ex-d8"><span class="x"><b>8. Busca vulnerabilidades <span class="lvl a">avanzado</span></b><span>Escanea tu imagen con Trivy, actualiza la base y comprueba si bajan.</span></span></label></li><li data-id="d9"><label><input type="checkbox" id="ex-d9"><span class="x"><b>9. Publica desde CI <span class="lvl a">avanzado</span></b><span>Haz que GitHub Actions construya la imagen y la suba a un registro privado, con versión y no <code>latest</code>.</span></span></label></li><li data-id="d10"><label><input type="checkbox" id="ex-d10"><span class="x"><b>10. Despliega en un VPS <span class="lvl a">avanzado</span></b><span>Sube la práctica por Tailscale, reinicia el servidor y comprueba que vuelve sola y con sus datos.</span></span></label></li></ul>
+      <p>Marca cada uno al terminarlo; el progreso se guarda en este navegador. A dos por semana, son cinco semanas. Para el 9 te ayudará el <a href="https://jorgeasen.github.io/cicd-course/">curso de CI/CD <span class="sig-in">(integración y entrega continuas)</span></a>.</p>
+      <ul class="ex" id="exlist"><li data-id="d1"><label><input type="checkbox" id="ex-d1"><span class="x"><b>1. Tu primera app <span class="lvl b">básico</span></b><span>Haz la práctica guiada entera y repítela al día siguiente sin mirar.</span></span></label></li><li data-id="d2"><label><input type="checkbox" id="ex-d2"><span class="x"><b>2. Rómpelo sin volumen <span class="lvl b">básico</span></b><span>Quita el volumen de la práctica, recrea el contenedor y explica por qué el contador vuelve a 1.</span></span></label></li><li data-id="d3"><label><input type="checkbox" id="ex-d3"><span class="x"><b>3. Web y base de datos <span class="lvl b">básico</span></b><span>Levanta el ejemplo de Compose, entra en el panel con servidor <code>db</code> y crea una tabla.</span></span></label></li><li data-id="d4"><label><input type="checkbox" id="ex-d4"><span class="x"><b>4. Lee los logs de un fallo <span class="lvl i">intermedio</span></b><span>Escribe mal la imagen, el puerto y el comando, uno cada vez. Anota qué mensaje da cada error.</span></span></label></li><li data-id="d5"><label><input type="checkbox" id="ex-d5"><span class="x"><b>5. Copia y restaura Postgres <span class="lvl i">intermedio</span></b><span>Haz <code>pg_dump</code>, borra el volumen con <code>down -v</code> y recupera la tabla.</span></span></label></li><li data-id="d6"><label><input type="checkbox" id="ex-d6"><span class="x"><b>6. Adelgaza una imagen <span class="lvl i">intermedio</span></b><span>Pasa un proyecto tuyo a varias etapas y compara el tamaño antes y después.</span></span></label></li><li data-id="d7"><label><input type="checkbox" id="ex-d7"><span class="x"><b>7. Endurece un contenedor <span class="lvl i">intermedio</span></b><span>Añade usuario sin root, healthcheck, límite de memoria y puerto en <code>127.0.0.1</code>.</span></span></label></li><li data-id="d8"><label><input type="checkbox" id="ex-d8"><span class="x"><b>8. Busca vulnerabilidades <span class="lvl a">avanzado</span></b><span>Escanea tu imagen con Trivy, actualiza la base y comprueba si bajan.</span></span></label></li><li data-id="d9"><label><input type="checkbox" id="ex-d9"><span class="x"><b>9. Publica desde CI <span class="sig-in">(Continuous Integration: integración continua)</span> <span class="lvl a">avanzado</span></b><span>Haz que GitHub Actions construya la imagen y la suba a un registro privado, con versión y no <code>latest</code>.</span></span></label></li><li data-id="d10"><label><input type="checkbox" id="ex-d10"><span class="x"><b>10. Despliega en un VPS <span class="lvl a">avanzado</span></b><span>Sube la práctica por Tailscale, reinicia el servidor y comprueba que vuelve sola y con sus datos.</span></span></label></li></ul>
     </section>
 
     <section id="cv">
@@ -524,7 +527,7 @@ docker compose start</code></pre></li>
         <tr><td><b>BuildKit</b></td><td>El motor que construye imágenes y gestiona la caché.</td></tr>
         <tr><td><b>Healthcheck</b></td><td>Prueba periódica de que el servicio responde.</td></tr>
         <tr><td><b>Multiplataforma</b></td><td>Una etiqueta con versiones para amd64 y ARM.</td></tr>
-        <tr><td><b>OCI</b></td><td>Estándar de imágenes. Por eso también funcionan en Podman o Kubernetes.</td></tr>
+        <tr><td><b>OCI <span class="sig-in">(Open Container Initiative)</span></b></td><td>Estándar de imágenes. Por eso también funcionan en Podman o Kubernetes.</td></tr>
         <tr><td><b>VPS</b></td><td>Servidor virtual alquilado, siempre encendido.</td></tr>
       </table></div>
     </section>
@@ -546,9 +549,9 @@ docker compose down -v</code></pre></div></div>
       <p>Ninguna sustituye a un proyecto en marcha, pero ayudan a pasar filtros.</p>
       <div class="grid">
         <div class="card"><h4>Docker Certified Associate <span class="lvl i">intermedio</span></h4><p>La específica de Docker, gestionada por Mirantis. Varias guías hablan de 55 preguntas en 90 minutos y unos 199 $. Incluye mucho Swarm, hoy poco usado.</p></div>
-        <div class="card"><h4>KCNA <span class="lvl b">básico</span></h4><p>Introducción a Kubernetes y su entorno, tipo test. Buen paso después de este curso.</p></div>
-        <div class="card"><h4>CKAD <span class="lvl a">avanzado</span></h4><p>Kubernetes para quien desarrolla. Examen práctico en un terminal.</p></div>
-        <div class="card"><h4>CKA <span class="lvl a">avanzado</span></h4><p>Kubernetes para quien administra. También práctico.</p></div>
+        <div class="card"><h4>KCNA <span class="lvl b">básico</span><small class="sig">KCNA: Kubernetes and Cloud Native Associate</small></h4><p>Introducción a Kubernetes y su entorno, tipo test. Buen paso después de este curso.</p></div>
+        <div class="card"><h4>CKAD <span class="lvl a">avanzado</span><small class="sig">CKAD: Certified Kubernetes Application Developer</small></h4><p>Kubernetes para quien desarrolla. Examen práctico en un terminal.</p></div>
+        <div class="card"><h4>CKA <span class="lvl a">avanzado</span><small class="sig">CKA: Certified Kubernetes Administrator</small></h4><p>Kubernetes para quien administra. También práctico.</p></div>
       </div>
       <div class="note real"><b>Mi orden:</b> este curso y el ejercicio 10 → KCNA → CKAD. La de Docker, solo si una oferta la pide.</div>
       <div class="note"><b>Antes de apuntarte:</b> los datos de la certificación de Docker salen de guías de terceros. Confirma precio y formato en la web de Mirantis y en la de <a href="https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-associate-kcna/">Linux Foundation</a>.</div>
